@@ -26,7 +26,6 @@ VCL
 ===
 
 ```
-import std;
 import redis;
 
 backend default {

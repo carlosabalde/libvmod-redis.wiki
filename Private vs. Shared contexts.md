@@ -1,7 +1,6 @@
-(WORK IN PROGRESS)
 
-Private vs. Shared contexts
-===========================
+Remote
+======
 
 | Shared ctxs | Max ctxs | # Varnish workers | # Redis conns | HTTP reqs / sec | msec / HTTP req |
 | :---------: | -------: | ----------------: | ------------: | --------------: | --------------: |
@@ -21,3 +20,67 @@ Private vs. Shared contexts
 | YES         | 3        | 244               | 3             | 8271            | 48.363          |
 | YES         | 2        | 325               | 2             | 7943            | 50.362          |
 | YES         | 1        | 434               | 1             | 5851            | 68.370          |
+
+Local
+=====
+
+VCL
+===
+
+```
+import std;
+import redis;
+
+backend default {
+    .host = "127.0.0.1";
+    .port = "80";
+}
+
+sub vcl_init {
+    redis.init("main", "127.0.0.1:6379", 500, 0, false, 1);
+}
+
+sub vcl_recv {
+    redis.command("SET");
+    redis.push("foo");
+    redis.push("Hello world!");
+    redis.execute();
+    if (!redis.reply_is_status()) {
+        std.syslog(6, "500");
+        error 500;
+    }
+    redis.free();
+
+    redis.command("GET");
+    redis.push("foo");
+    redis.execute();
+    if (!redis.reply_is_string()) {
+        std.syslog(6, "501");
+        error 501;
+    }
+    redis.free();
+
+    redis.command("EVAL");
+    redis.push({"
+        redis.call('SET', KEYS[1], ARGV[1]);
+        redis.call('EXPIRE', KEYS[1], ARGV[2]);
+    "});
+    redis.push("1");
+    redis.push("bar");
+    redis.push(req.xid);
+    redis.push("1");
+    redis.execute();
+    if (!redis.reply_is_nil()) {
+        std.syslog(6, "502");
+        error 502;
+    }
+    redis.free();
+
+    error 200;
+}
+
+sub vcl_error {
+    synthetic "";
+    return (deliver);    
+}
+```

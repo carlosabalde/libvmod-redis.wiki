@@ -1,1 +1,1 @@
-Welcome to the libvmod-redis wiki!
+Welcome to the libvmod-redis

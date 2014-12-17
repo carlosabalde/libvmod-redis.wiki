@@ -19,7 +19,8 @@ Results
 Remote server
 -------------
 
-``ab -k -n 1000000 -c 400 http://192.168.4.197:6081/``
+- First row shows performance metrics when no Redis queries are executed.
+- ``ab -k -n 1000000 -c 400 http://192.168.4.197:6081/``
 
 | Shared ctxs | Max ctxs | # Varnish workers | # Redis conns | HTTP reqs / sec | msec / HTTP req |
 | :---------: | -------: | ----------------: | ------------: | --------------: | --------------: |
@@ -43,7 +44,8 @@ Remote server
 Local server
 ------------
 
-``ab -k -n 2000000 -c 400 http://127.0.0.1:6081/``
+- First row shows performance metrics when no Redis queries are executed.
+- ``ab -k -n 2000000 -c 400 http://127.0.0.1:6081/``
 
 | Shared ctxs | Max ctxs | # Varnish workers | # Redis conns | HTTP reqs / sec | msec / HTTP req |
 | :---------: | -------: | ----------------: | ------------: | --------------: | --------------: |

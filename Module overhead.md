@@ -1,6 +1,15 @@
 VCL is a domain-specific language designed to define Varnish request handling and caching policies. VMODs are extensions useful to extend what you can do using VCL; for example, accessing to a key-value database like Redis. However, **it's important to understand the implications of using a VMOD, specially how a VMOD can degrade the performance of your caching layer**.
 
-Below you can find some numbers that may help you understand the impact of integrating queries to a Redis database in your VCL logic. Please, beware **this is not a serious benchmark**, but it's definitely something which your may want to consider.
+@davidfb and me crunched some numbers that may help you understand the impact of integrating queries to a Redis database in your VCL logic. Please, beware **this is not a serious benchmark**, but it's definitely something which your may want to consider.
+
+Scenario
+========
+
+- Ubuntu Trusty, Intel Core i3-3220 CPU @ 3.30GHz × 4 (64 bits), 7.5GB RAM.
+- Varnish Cache 3.0.6 (default configuration).
+- Redis 2.8.18 (persistence disabled).
+- Redis VMOD using private contexts.
+- ``ab -k -n 2000000 -c 400 http://127.0.0.1:6081/``
 
 Results
 =======

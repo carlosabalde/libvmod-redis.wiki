@@ -1,3 +1,10 @@
+When using the VMOD and calling ``redis.init()`` you choose between using 'private contexts' or 'shared contexts'. 
+
+When using **private contexts** Redis connections (i.e. contexts) are local to each Varnish worker thread. This is great because each worker has its own local connections (i.e. there is not extra thread contention when executing Redis queries); however, depending on the workload of your Varnish servers, and the number of different Redis instances you need to access to from your VCL, that number of connections could be too much.
+
+Using **shared contexts** is the alternative: Redis connections are shared between all Varnish workers threads using one or more pools. Obviously this adds extra thread contention, which may seriously harm the performance of your caching layer if the pools are not correctly dimensioned. On the other hand, you can limit the number of Redis connections created by the VMOD.
+
+@davidfb and me crunched some numbers that may help you understand the performance differences between private and shared contexts. Please, beware **this is not a serious benchmark**, but it's definitely something which your may want to consider.
 
 Results
 =======

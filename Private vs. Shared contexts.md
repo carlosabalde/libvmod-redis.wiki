@@ -19,6 +19,8 @@ Results
 Remote server
 -------------
 
+``ab -k -n 1000000 -c 400 http://192.168.4.197:6081/``
+
 | Shared ctxs | Max ctxs | # Varnish workers | # Redis conns | HTTP reqs / sec | msec / HTTP req |
 | :---------: | -------: | ----------------: | ------------: | --------------: | --------------: |
 | NO          | -        | 65                | -             | 8418            | 47.517          |
@@ -41,6 +43,8 @@ Remote server
 Local server
 ------------
 
+``ab -k -n 2000000 -c 400 http://127.0.0.1:6081/``
+
 | Shared ctxs | Max ctxs | # Varnish workers | # Redis conns | HTTP reqs / sec | msec / HTTP req |
 | :---------: | -------: | ----------------: | ------------: | --------------: | --------------: |
 | NO          | -        | 105               | -             | 25993           | 15.389          |
@@ -59,6 +63,7 @@ Local server
 | YES         | 3        | 455               | 3             | 10523           | 38.012          |
 | YES         | 2        | 450               | 2             | 8962            | 44.635          |
 | YES         | 1        | 447               | 1             | 5582            | 71.663          |
+
 VCL
 ===
 

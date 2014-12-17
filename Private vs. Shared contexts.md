@@ -6,6 +6,13 @@ Using **shared contexts** is the alternative: Redis connections are shared betwe
 
 @davidfb and me crunched some numbers that may help you understand the performance differences between private and shared contexts. Please, beware **this is not a serious benchmark**, but it's definitely something which your may want to consider.
 
+Scenario
+========
+
+- Ubuntu Trusty, Intel Core i3-3220 CPU @ 3.30GHz × 4 (64 bits), 7.5GB RAM.
+- Varnish Cache 3.0.6 (default configuration).
+- Redis 2.8.18 (persistence disabled).
+
 Results
 =======
 

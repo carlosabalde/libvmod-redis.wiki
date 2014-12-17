@@ -9,7 +9,7 @@ Scenario
 - Varnish Cache 3.0.6 (default configuration).
 - Redis 2.8.18 (persistence disabled).
 - Redis VMOD using private contexts.
-- ``ab -n 100000 -c 1 http://192.168.4.197:6081/``
+- Warming up + ``ab -n 100000 -c 1 http://192.168.4.197:6081/``
 
 Results (msec / HTTP req)
 =========================
@@ -17,10 +17,10 @@ Results (msec / HTTP req)
 | # cmds  | SET      | GET      | EVAL     |
 | :-----: | -------: | -------: | -------: |
 |    0    | 0.787    | 0.787    |  0.787   |
-|    1    | 0.851    |          |  0.873   |
-|    2    |          |          |  0.938   |
-|    4    |          |          |  1.000   |
-|    8    |          |          |  1.261   |
+|    1    | 0.851    | 0.840    |  0.873   |
+|    2    | 0.872    | 0.866    |  0.938   |
+|    4    | 0.915    | 0.923    |  1.000   |
+|    8    | 1.054    | 1.034    |  1.261   |
 
 VCL
 ===

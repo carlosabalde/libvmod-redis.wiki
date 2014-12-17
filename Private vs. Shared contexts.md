@@ -12,15 +12,12 @@ Scenario
 - Ubuntu Trusty, Intel Core i3-3220 CPU @ 3.30GHz × 4 (64 bits), 7.5GB RAM.
 - Varnish Cache 3.0.6 (default configuration).
 - Redis 2.8.18 (persistence disabled).
+- ``ab -k -n 1000000 -c 400 http://192.168.4.197:6081/``
 
 Results
 =======
 
-Remote server
--------------
-
 - First row shows performance metrics when no Redis queries are executed.
-- ``ab -k -n 1000000 -c 400 http://192.168.4.197:6081/``
 
 | Shared ctxs | Max ctxs | # Varnish workers | # Redis conns | HTTP reqs / sec | msec / HTTP req |
 | :---------: | -------: | ----------------: | ------------: | --------------: | --------------: |
@@ -40,31 +37,6 @@ Remote server
 | YES         | 3        | 244               | 3             | 8271            | 48.363          |
 | YES         | 2        | 325               | 2             | 7943            | 50.362          |
 | YES         | 1        | 434               | 1             | 5851            | 68.370          |
-
-Local server
-------------
-
-- First row shows performance metrics when no Redis queries are executed.
-- ``ab -k -n 2000000 -c 400 http://127.0.0.1:6081/``
-
-| Shared ctxs | Max ctxs | # Varnish workers | # Redis conns | HTTP reqs / sec | msec / HTTP req |
-| :---------: | -------: | ----------------: | ------------: | --------------: | --------------: |
-| -           | -        | 105               | -             | 25993           | 15.389          |
-| NO          | 1        | 201               | 201           | 14617           | 27.366          |
-| YES         | 1000     | 193               | 186           | 14002           | 28.568          |
-| YES         | 500      | 191               | 183           | 13971           | 28.631          |
-| YES         | 400      | 201               | 194           | 13959           | 28.655          |
-| YES         | 300      | 206               | 179           | 14059           | 28.452          |
-| YES         | 200      | 227               | 201           | 13925           | 28.725          |
-| YES         | 150      | 196               | 150           | 14053           | 28.465          |
-| YES         | 100      | 195               | 100           | 13932           | 28.711          |
-| YES         | 50       | 188               | 50            | 14609           | 27.381          |
-| YES         | 25       | 180               | 25            | 14373           | 27.830          |
-| YES         | 13       | 285               | 13            | 13698           | 29.203          |
-| YES         | 6        | 432               | 6             | 12643           | 31.637          |
-| YES         | 3        | 455               | 3             | 10523           | 38.012          |
-| YES         | 2        | 450               | 2             | 8962            | 44.635          |
-| YES         | 1        | 447               | 1             | 5582            | 71.663          |
 
 VCL
 ===

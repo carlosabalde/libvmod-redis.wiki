@@ -51,7 +51,21 @@ backend default {
 }
 
 sub vcl_init {
-    redis.init("main", "127.0.0.1:6379", 500, 0, false, 1);
+    #redis.init("main", "127.0.0.1:6379", 500, 0, false, 1);
+    #redis.init("main", "127.0.0.1:6379", 500, 0, true, 1000);
+    #redis.init("main", "127.0.0.1:6379", 500, 0, true, 500);
+    #redis.init("main", "127.0.0.1:6379", 500, 0, true, 400);
+    #redis.init("main", "127.0.0.1:6379", 500, 0, true, 500);
+    #redis.init("main", "127.0.0.1:6379", 500, 0, true, 200);
+    #redis.init("main", "127.0.0.1:6379", 500, 0, true, 100);
+    #redis.init("main", "127.0.0.1:6379", 500, 0, true, 50);
+    #redis.init("main", "127.0.0.1:6379", 500, 0, true, 25);
+    #redis.init("main", "127.0.0.1:6379", 500, 0, true, 10);
+    #redis.init("main", "127.0.0.1:6379", 500, 0, true, 5);
+    #redis.init("main", "127.0.0.1:6379", 500, 0, true, 4);
+    #redis.init("main", "127.0.0.1:6379", 500, 0, true, 3);
+    #redis.init("main", "127.0.0.1:6379", 500, 0, true, 2);
+    #redis.init("main", "127.0.0.1:6379", 500, 0, true, 1);
 }
 
 sub vcl_recv {

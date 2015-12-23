@@ -10,38 +10,40 @@ Scenario
 ========
 
 - Ubuntu Trusty, Intel Core i3-3220 CPU @ 3.30GHz × 4 (64 bits), 7.5GB RAM.
-- Varnish Cache 3.0.6 (default configuration).
-- Redis 2.8.18 (persistence disabled).
-- Warming up + ``siege -q -b -c 400 -t 60S http://192.168.4.197:6081/``
+- Varnish Cache 4.0.3 (default configuration).
+- Redis 3.0.6 (single server & persistence disabled).
+- Warming up + ``siege -q -b -c 400 -t 60S http://192.168.4.104:6081/``
 
 Results
 =======
 
 - First row shows performance metrics when no Redis queries are executed.
 
-| Shared ctxs | Max ctxs | # Varnish workers | # Redis conns | HTTP reqs / sec | 
-| :---------: | -------: | ----------------: | ------------: | --------------: |
-| -           | -        | 85                | -             | 9124            |
-| NO          | 1        | 372               | 372           | 8860            |
-| YES         | 1000     | 359               | 358           | 8895            |
-| YES         | 500      | 384               | 383           | 8553            |
-| YES         | 400      | 366               | 365           | 8977            |
-| YES         | 300      | 368               | 300           | 8966            |
-| YES         | 200      | 364               | 200           | 8980            |
-| YES         | 100      | 350               | 100           | 9154            |
-| YES         | 50       | 353               | 50            | 9142            |
-| YES         | 25       | 367               | 25            | 9283            |
-| YES         | 10       | 345               | 10            | 9042            |
-| YES         | 5        | 337               | 5             | 8978            |
-| YES         | 4        | 348               | 4             | 9048            |
-| YES         | 3        | 369               | 3             | 8952            |
-| YES         | 2        | 409               | 2             | 8611            |
-| YES         | 1        | 428               | 1             | 5875            |
+| Shared ctxs | Max ctxs | # Varnish workers | # Redis conns | HTTP reqs / sec |  Blocked workers |
+| :---------: | -------: | ----------------: | ------------: | --------------: | ---------------: |
+| -           | -        | 769               | -             | 10471           | -                |
+| NO          | 1        | 804               | 803           | 8182            | -                |
+| YES         | 1000     | 804               | 405           | 8172            | 0                |
+| YES         | 500      | 811               | 406           | 8201            | 0                |
+| YES         | 400      | 803               | 400           | 8169            | 0                |
+| YES         | 300      | 805               | 300           | 8239            | 1299K            |
+| YES         | 200      | 800               | 200           | 8103            | 1354K            |
+| YES         | 100      | 801               | 100           | 8152            | 1675K            |
+| YES         | 50       | 799               | 50            | 8428            | 1664K            |
+| YES         | 25       | 811               | 25            | 8725            | 1840K            |
+| YES         | 10       | 794               | 10            | 9153            | 1876K            |
+| YES         | 5        | 810               | 5             | 9244            | 1845K            |
+| YES         | 4        | 804               | 4             | 9133            | 2035K            |
+| YES         | 3        | 744               | 3             | 8824            | 2063K            |
+| YES         | 2        | 685               | 2             | 7711            | 1689K            |
+| YES         | 1        | 551               | 1             | 4933            | 1077K            |
 
 VCL
 ===
 
 ```
+vcl 4.0;
+
 import std;
 import redis;
 
@@ -51,64 +53,69 @@ backend default {
 }
 
 sub vcl_init {
-    #redis.init("main", "127.0.0.1:6379", 500, 0, false, 1);
-    #redis.init("main", "127.0.0.1:6379", 500, 0, true, 1000);
-    #redis.init("main", "127.0.0.1:6379", 500, 0, true, 500);
-    #redis.init("main", "127.0.0.1:6379", 500, 0, true, 400);
-    #redis.init("main", "127.0.0.1:6379", 500, 0, true, 500);
-    #redis.init("main", "127.0.0.1:6379", 500, 0, true, 200);
-    #redis.init("main", "127.0.0.1:6379", 500, 0, true, 100);
-    #redis.init("main", "127.0.0.1:6379", 500, 0, true, 50);
-    #redis.init("main", "127.0.0.1:6379", 500, 0, true, 25);
-    #redis.init("main", "127.0.0.1:6379", 500, 0, true, 10);
-    #redis.init("main", "127.0.0.1:6379", 500, 0, true, 5);
-    #redis.init("main", "127.0.0.1:6379", 500, 0, true, 4);
-    #redis.init("main", "127.0.0.1:6379", 500, 0, true, 3);
-    #redis.init("main", "127.0.0.1:6379", 500, 0, true, 2);
-    #redis.init("main", "127.0.0.1:6379", 500, 0, true, 1);
+    #new db = redis.db("127.0.0.1:6379", 500, 0, 0, 0, false, 1, false, 0);
+    #new db = redis.db("127.0.0.1:6379", 500, 0, 0, 0, true, 1000, false, 0);
+    #new db = redis.db("127.0.0.1:6379", 500, 0, 0, 0, true, 500, false, 0);
+    #new db = redis.db("127.0.0.1:6379", 500, 0, 0, 0, true, 400, false, 0);
+    #new db = redis.db("127.0.0.1:6379", 500, 0, 0, 0, true, 300, false, 0);
+    #new db = redis.db("127.0.0.1:6379", 500, 0, 0, 0, true, 200, false, 0);
+    #new db = redis.db("127.0.0.1:6379", 500, 0, 0, 0, true, 100, false, 0);
+    #new db = redis.db("127.0.0.1:6379", 500, 0, 0, 0, true, 50, false, 0);
+    #new db = redis.db("127.0.0.1:6379", 500, 0, 0, 0, true, 25, false, 0);
+    #new db = redis.db("127.0.0.1:6379", 500, 0, 0, 0, true, 10, false, 0);
+    #new db = redis.db("127.0.0.1:6379", 500, 0, 0, 0, true, 5, false, 0);
+    #new db = redis.db("127.0.0.1:6379", 500, 0, 0, 0, true, 4, false, 0);
+    #new db = redis.db("127.0.0.1:6379", 500, 0, 0, 0, true, 3, false, 0);
+    #new db = redis.db("127.0.0.1:6379", 500, 0, 0, 0, true, 2, false, 0);
+    #new db = redis.db("127.0.0.1:6379", 500, 0, 0, 0, true, 1, false, 0);
 }
 
 sub vcl_recv {
-    redis.command("SET");
-    redis.push("foo");
-    redis.push("Hello world!");
-    redis.execute();
-    if (!redis.reply_is_status()) {
-        std.syslog(6, "500");
-        error 500;
-    }
-    redis.free();
-
-    redis.command("GET");
-    redis.push("foo");
-    redis.execute();
-    if (!redis.reply_is_string()) {
-        std.syslog(6, "501");
-        error 501;
-    }
-    redis.free();
-
-    redis.command("EVAL");
-    redis.push({"
-        redis.call('SET', KEYS[1], ARGV[1]);
-        redis.call('EXPIRE', KEYS[1], ARGV[2]);
-    "});
-    redis.push("1");
-    redis.push("bar");
-    redis.push(req.xid);
-    redis.push("1");
-    redis.execute();
-    if (!redis.reply_is_nil()) {
-        std.syslog(6, "502");
-        error 502;
-    }
-    redis.free();
-
-    error 200;
+    return (synth(200, "OK"));
 }
 
-sub vcl_error {
-    synthetic "";
-    return (deliver);    
+sub vcl_synth {
+    if (req.url == "/stats") {
+        synthetic(db.stats());
+    } else {
+        db.command("SET");
+        db.push("foo");
+        db.push("Hello world!");
+        db.execute();
+        if (!db.reply_is_status()) {
+            std.syslog(6, "500");
+            set resp.status = 500;
+        }
+        db.free();
+
+        db.command("GET");
+        db.push("foo");
+        db.execute();
+        if (!db.reply_is_string()) {
+            std.syslog(6, "501");
+            set resp.status = 501;
+        }
+        db.free();
+
+        db.command("EVAL");
+        db.push({"
+            redis.call('SET', KEYS[1], ARGV[1]);
+            redis.call('EXPIRE', KEYS[1], ARGV[2]);
+        "});
+        db.push("1");
+        db.push("bar");
+        db.push(req.xid);
+        db.push("1");
+        db.execute();
+        if (!db.reply_is_nil()) {
+            std.syslog(6, "502");
+            set resp.status = 502;
+        }
+        db.free();
+
+        synthetic("");
+    }
+
+    return (deliver);
 }
 ```

@@ -3,4 +3,4 @@
 Additionally, you can find some other useful information in the following links:
 
 - [VMOD overhead](VMOD-overhead)
-- [Private vs. Shared contexts](Private-vs.-Shared-connections)
+- [Private vs. Shared connections](Private-vs.-Shared-connections)

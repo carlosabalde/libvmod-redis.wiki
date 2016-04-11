@@ -8,7 +8,7 @@ Scenario
 - Ubuntu Trusty, Intel Core i3-3220 CPU @ 3.30GHz × 4 (64 bits), 7.5GB RAM.
 - Varnish Cache 4.0.3 (default configuration).
 - Redis 3.0.6 (single server & persistence disabled).
-- Redis VMOD 0.3.4 using private contexts.
+- Redis VMOD 0.3.4 using private connections.
 - Warming up + ``ab -n 100000 -c 1 http://192.168.4.104:6081/``
 
 Results (msec / HTTP req)

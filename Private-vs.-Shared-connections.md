@@ -61,7 +61,7 @@ sub vcl_init {
     #    connection_ttl=0,
     #    command_timeout=0,
     #    max_command_retries=0,
-    #    shared_connections=false,
+    #    shared_connections=0,
     #    max_connections=1,
     #    password="",
     #    sickness_ttl=0,
@@ -74,7 +74,7 @@ sub vcl_init {
     #    connection_ttl=0,
     #    command_timeout=0,
     #    max_command_retries=0,
-    #    shared_connections=true,
+    #    shared_connections=1,
     #    max_connections=1000,
     #    password="",
     #    sickness_ttl=0,
@@ -87,7 +87,7 @@ sub vcl_init {
     #    connection_ttl=0,
     #    command_timeout=0,
     #    max_command_retries=0,
-    #    shared_connections=true,
+    #    shared_connections=1,
     #    max_connections=500,
     #    password="",
     #    sickness_ttl=0,
@@ -107,7 +107,7 @@ sub vcl_synth {
         db.command("SET");
         db.push("foo");
         db.push("Hello world!");
-        db.execute(true);
+        db.execute(1);
         if (!db.reply_is_status()) {
             std.syslog(6, "500");
             set resp.status = 500;
@@ -116,7 +116,7 @@ sub vcl_synth {
 
         db.command("GET");
         db.push("foo");
-        db.execute(true);
+        db.execute(1);
         if (!db.reply_is_string()) {
             std.syslog(6, "501");
             set resp.status = 501;
@@ -132,7 +132,7 @@ sub vcl_synth {
         db.push("bar");
         db.push(req.xid);
         db.push("1");
-        db.execute(true);
+        db.execute(1);
         if (!db.reply_is_nil()) {
             std.syslog(6, "502");
             set resp.status = 502;

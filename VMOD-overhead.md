@@ -43,7 +43,7 @@ sub vcl_init {
         connection_ttl=0,
         command_timeout=0,
         max_command_retries=0,
-        shared_connections=0,
+        shared_connections=false,
         max_connections=1,
         password="",
         sickness_ttl=0,
@@ -61,12 +61,12 @@ sub vcl_synth {
         #db.command("SET");
         #db.push("foo");
         #db.push("Hello world!");
-        #db.execute(1);
+        #db.execute(true);
         #db.free();
 
         #db.command("GET");
         #db.push("foo");
-        #db.execute(1);
+        #db.execute(true);
         #db.free();
 
         #db.command("EVAL");
@@ -78,7 +78,7 @@ sub vcl_synth {
         #db.push("foo");
         #db.push(req.xid);
         #db.push("1");
-        #db.execute(1);
+        #db.execute(true);
         #db.free();
 
         synthetic("");

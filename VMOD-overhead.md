@@ -6,9 +6,9 @@ Scenario
 ========
 
 - Ubuntu Trusty, Intel Core i3-3220 CPU @ 3.30GHz × 4 (64 bits), 7.5GB RAM.
-- Varnish Cache 4.1.2 (default configuration).
+- Varnish Cache 4.1.2 revision 0d7404e (default configuration).
 - Redis 3.0.7 (single server & persistence disabled).
-- Redis VMOD 3.1 using private connections.
+- Redis VMOD 829778b.
 - Warming up + ``ab -n 100000 -c 1 http://192.168.4.104:6081/``
 
 Results (msec / HTTP req)
@@ -16,11 +16,11 @@ Results (msec / HTTP req)
 
 | # cmds  | SET      | GET      | EVAL     |
 | :-----: | -------: | -------: | -------: |
-|    0    | 0.535    | 0.535    | 0.535    |
-|    1    | 0.608    | 0.603    | 0.629    |
-|    2    | 0.654    | 0.650    | 0.709    |
-|    4    | 0.741    | 0.732    | 0.853    |
-|    8    | 0.907    | 0.895    | 1.071    |
+|    0    | 0.708    | 0.708    | 0.708    |
+|    1    | 0.776    | 0.776    | 0.812    |
+|    2    | 0.829    | 0.831    | 0.915    |
+|    4    | 0.916    | 0.915    | 1.015    |
+|    8    | 1.093    | 1.088    | 1.310    |
 
 VCL
 ===
@@ -36,8 +36,6 @@ backend default {
 }
 
 sub vcl_init {
-    redis.init(subnets={""});
-
     new db = redis.db(
         location="127.0.0.1:6379",
         type=master,

@@ -10,9 +10,10 @@ Scenario
 ========
 
 - Ubuntu Trusty, Intel Core i3-3220 CPU @ 3.30GHz × 4 (64 bits), 7.5GB RAM.
-- Varnish Cache 4.1.2 (default configuration).
+- Varnish Cache 4.1.2 revision 0d7404e (default configuration).
 - Redis 3.0.7 (single server & persistence disabled).
-- Warming up + ``siege -q -b -c 400 -t 60S http://192.168.4.104:6081/``
+- Redis VMOD 829778b.
+- ``siege -q -b -c 400 -t 60S http://192.168.4.104:6081/``
 
 Results
 =======
@@ -21,22 +22,22 @@ Results
 
 | Shared conns | Max conns | # Varnish workers | # Redis conns | HTTP reqs / sec |  Blocked workers |
 | :----------: | --------: | ----------------: | ------------: | --------------: | ---------------: |
-| -            | -         | 635               | -             | 10110           | -                |
-| NO           | 1         | 806               | 803           | 8986            | -                |
-| YES          | 1000      | 810               | 403           | 9205            | 0                |
-| YES          | 500       | 805               | 404           | 9031            | 0                |
-| YES          | 400       | 880               | 400           | 8986            | 0                |
-| YES          | 300       | 805               | 300           | 9246            | 855K             |
-| YES          | 200       | 810               | 200           | 9337            | 1199K            |
-| YES          | 100       | 803               | 100           | 9365            | 1492K            |
-| YES          | 50        | 803               | 50            | 9646            | 1561K            |
-| YES          | 25        | 801               | 25            | 9940            | 1616K            |
-| YES          | 10        | 794               | 10            | 10110           | 1698K            |
-| YES          | 5         | 741               | 5             | 9756            | 1681K            |
-| YES          | 4         | 772               | 4             | 9695            | 1692K            |
-| YES          | 3         | 604               | 3             | 9391            | 1663K            |
-| YES          | 2         | 543               | 2             | 8404            | 1484K            |
-| YES          | 1         | 481               | 1             | 5501            | 978K             |
+| -            | -         | 737               | -             | 10570           | -                |
+| NO           | 1         | 811               | 807           | 8438            | -                |
+| YES          | 1000      | 808               | 400           | 8417            | 0                |
+| YES          | 500       | 825               | 400           | 8605            | 0                |
+| YES          | 400       | 839               | 400           | 8285            | 0                |
+| YES          | 300       | 836               | 300           | 8664            | 990K             |
+| YES          | 200       | 808               | 200           | 7873            | 1011K            |
+| YES          | 100       | 808               | 100           | 7953            | 1211K            |
+| YES          | 50        | 791               | 50            | 9122            | 1556K            |
+| YES          | 25        | 790               | 25            | 9392            | 1604K            |
+| YES          | 10        | 790               | 10            | 9431            | 1633K            |
+| YES          | 5         | 753               | 5             | 9151            | 1614K            |
+| YES          | 4         | 698               | 4             | 9088            | 1608K            |
+| YES          | 3         | 624               | 3             | 8849            | 1561K            |
+| YES          | 2         | 618               | 2             | 7906            | 1437K            |
+| YES          | 1         | 535               | 1             | 5143            | 924K             |
 
 VCL
 ===
@@ -53,8 +54,6 @@ backend default {
 }
 
 sub vcl_init {
-    redis.init(subnets={""});
-
     #new db = redis.db(
     #    location="127.0.0.1:6379",
     #    type=master,
